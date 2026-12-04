@@ -1,0 +1,139 @@
+YAPCARD: APP STORE CONNECT (iOS 1.0)
+Copy each block into the field with the same name.
+
+==================================================
+PRODUCT PAGE INFORMATION (English U.S.)
+==================================================
+
+HEADER ASSET (optional)
+Upload: ios-header-3840x1646.png
+
+SCREENSHOTS: iPhone 6.9" display (1320 x 2868)
+Upload the 7 files in ios-iphone-6.9/ in this order:
+1-card, 2-poster, 3-months, 4-guess, 5-just-us, 6-games, 7-home
+(iPad is not needed: the app is iPhone-only.)
+
+PROMOTIONAL TEXT (max 170)
+Your group chat's 2026, wrapped. Find out who texts the most, who ghosts and who's up at 2 a.m., then send everyone's card back to the group.
+
+DESCRIPTION (max 4000)
+Who talks the most in your group chat? Who disappears for weeks? Who texts at 2 a.m.? Yapcard reads your chat export and turns it into a 2026 Wrapped your friends will actually want to share.
+
+HOW IT WORKS
+1. Export a chat from WhatsApp (Without media), or a Telegram chat as JSON.
+2. Open it in Yapcard, or share it straight to Yapcard.
+3. Tap through your recap, then reveal everyone's card.
+
+WHAT YOU GET
+• 2026 Wrapped: a story-style recap of your year, or of any single month.
+• Your year, month by month: your loudest month, your quietest, and who ruled each one.
+• Total messages, your busiest hour, your loudest day, longest streak, top emojis and the words you can't stop saying.
+• Guess-who questions before each reveal, so the whole group can play along.
+• A title card for every member, like The Chief Yapper, The Ghost, The 2 a.m. Menace, The Essay Writer or The Instant Replier, each with its own character, a stat and a roast line.
+• The power duo: the two people who reply to each other the fastest.
+• A group poster with everyone's title on one image.
+
+JUST US: FOR THE TWO OF YOU
+Partners, best friends, siblings. Import a one-to-one chat and see your texting chemistry score, who texts first, who replies faster, who's more in love and how it all started, with a card for the two of you.
+• Who said it? Real lines from your chat. Guess which of you sent each one.
+• Who's more likely? Play on one phone with no chat needed. Answer in secret, then see how in sync you are.
+
+MADE TO SHARE
+Every slide and card saves as an image sized for Instagram Stories and WhatsApp Status. Tap "Send to the group" to drop the results straight into the chat, then see who complains first.
+
+PICK THE ROAST LEVEL
+Choose Friendly, Spicy or Savage, and switch any time. Roasts are about texting habits only: how much, how fast and how late you text.
+
+YOUR PRIVACY
+Your recap is made on your phone. When you import a group chat, a copy of the chat file is saved on our server and deleted within 30 days. It is never sold or shared. If you turn on AI-written roasts, the app sends the stats and a short sample of messages to Google Gemini through our server, with names, phone numbers, emails and links removed first. Just Us chats stay on your phone. No account needed.
+
+Works with group chats and one-to-one chats in any language.
+
+Yapcard is an independent app and is not affiliated with, endorsed by or connected to WhatsApp, Meta or Telegram.
+
+KEYWORDS (max 100, comma separated, no spaces needed)
+group chat,wrapped,recap,roast,friends,chat stats,texting,party game,quiz,couples,best friend
+(Don't add "WhatsApp" or "Telegram" here: Apple rejects other companies' trademarks in keywords.)
+
+SUPPORT URL
+https://yapcard.jasdigitaltechnologies.com/support
+
+MARKETING URL
+https://yapcard.jasdigitaltechnologies.com
+
+VERSION
+1.0
+
+COPYRIGHT
+2026 JAS Digital Technologies
+(Use your company's exact legal name, e.g. add "Pvt. Ltd." if that's how it's registered.)
+
+ROUTING APP COVERAGE FILE
+Leave empty (only for navigation apps).
+
+==================================================
+APP REVIEW INFORMATION
+==================================================
+
+SIGN-IN REQUIRED
+Untick "Sign-in required". The app has no accounts.
+
+CONTACT INFORMATION
+Your first name, last name, phone (with +91) and email.
+
+NOTES
+Yapcard has no accounts and no sign-in.
+
+The fastest way to test:
+1. On the home screen, tap "Try it with a demo chat", then "Start the recap". Tap the right side of the screen to move through the recap, then "Reveal the cards".
+2. For the two-person section, tap "Open Just Us" on the home screen, then "Demo" on "Our chat, wrapped". "Who's more likely?" needs no chat at all.
+
+To test a real import, use the attached file "WhatsApp Chat with Weekend Plans.txt" (a sample group chat in WhatsApp's export format). Save it to Files, then tap "Import a chat export" and pick it. In real use, people export a chat in WhatsApp (chat > More > Export chat > Without media) and share it to Yapcard, which is why the app includes a Share extension.
+
+Data handling: the recap is calculated on the device. When a group chat file is imported, a copy is uploaded to our server over HTTPS and deleted within 30 days. If the user switches on "AI-written roasts" on the setup screen, a sample of about 120 messages with names, phone numbers, emails and links removed, plus statistics, is sent to Google's Gemini API through our server to write the roast lines; nothing from that request is stored. The privacy policy is at https://yapcard.jasdigitaltechnologies.com/privacy.
+
+Yapcard is not affiliated with WhatsApp, Meta or Telegram.
+
+ATTACHMENT
+Upload: WhatsApp Chat with Weekend Plans.txt
+
+==================================================
+APP STORE VERSION RELEASE
+==================================================
+"Automatically release this version" is fine if you want it live as soon as it's approved. Pick "Manually release" if you want to time the launch with your Reels.
+
+==================================================
+OTHER PAGES IN THE LEFT MENU
+==================================================
+
+APP INFORMATION
+• Subtitle (max 30): Group chat wrapped & roasts
+• Category: Primary "Entertainment", secondary "Social Networking"
+• Content rights ("Does your app contain, show, or access third-party content?"): No. The app only reads chats the user exports themselves.
+
+APP PRIVACY (data collection questionnaire)
+• Do you collect data? Yes.
+• Data type: User Content > "Emails or Text Messages" (the chat file and the AI sample).
+  - Used for: App Functionality.
+  - Linked to the user's identity: No (no accounts).
+  - Used for tracking: No.
+• Nothing else is collected (no analytics, no ads, no identifiers).
+• Privacy Policy URL: https://yapcard.jasdigitaltechnologies.com/privacy
+
+AGE RATING (questionnaire)
+• Answer "None" to everything except: Profanity or Crude Humor = "Infrequent/Mild" (the Savage roasts).
+• No user-generated content shared with other users, no messaging inside the app, no web access, no gambling, no contests.
+• Expected result: 12+ or 13+, which suits the audience.
+
+PRICING AND AVAILABILITY
+• Price: Free.
+• Countries: all, but untick China mainland. It now needs a security assessment and an AI-generated content filing, which isn't worth it for launch.
+
+APP COMPLIANCE
+Nothing to do if China mainland is excluded.
+
+BUILD
+Upload a build with EAS from the project folder:
+  npx eas-cli build -p ios --profile production
+  npx eas-cli submit -p ios --latest
+Then pick the build in the Build section. Export compliance is already answered in app.json (ITSAppUsesNonExemptEncryption = false), so no extra encryption documents are needed.
