@@ -3,7 +3,9 @@ import { Platform, Pressable, StyleSheet, Text, View, type TextProps } from 'rea
 import * as Haptics from 'expo-haptics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { Recap, ViewRef } from '../types';
-import { Button, CountUp, Rise, Sticker, Watermark } from '../components/ui';
+import { Button, CountUp, Rise, Watermark } from '../components/ui';
+import { Mascot } from '../components/Mascot';
+import { awardMascot, mascots } from '../mascots';
 import { colors, dateLabel, firstName, fmt, font, hourLabel, slideColors } from '../theme';
 import { shareView } from '../lib/share';
 
@@ -110,6 +112,7 @@ function buildSlides(recap: Recap): Slide[] {
     key: 'intro', colors: slideColors.intro,
     render: () => (
       <View style={s.body}>
+        <View style={{ alignSelf: 'flex-start', marginBottom: 6 }}><Mascot source={mascots.wave} size={120} motion="bounce" pop /></View>
         <Rise><T style={s.kicker}>{g.periodLabel} wrapped</T></Rise>
         <Rise delay={120}><T style={s.h1} adjustsFontSizeToFit numberOfLines={4}>{g.title}</T></Rise>
         <Rise delay={260}><T style={s.lead}>{g.memberCount} people. One chat. Let’s see who’s been carrying it.</T></Rise>
@@ -195,7 +198,7 @@ function buildSlides(recap: Recap): Slide[] {
           question={second.q}
           options={pickOptions(second.c.name, names)}
           answer={second.c.name}
-          reveal={<T style={s.revealLine}>{second.c.emoji} {second.c.statLine}</T>}
+          reveal={<View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6 }}><Mascot source={awardMascot(second.c.awardId)} size={72} motion="bounce" pop /><T style={[s.revealLine, { flex: 1, marginTop: 0 }]}>{second.c.statLine}</T></View>}
         />
       ),
     });
@@ -257,6 +260,38 @@ function buildSlides(recap: Recap): Slide[] {
     });
   }
 
+  const months = g.months;
+  if (months.length >= 3 && months.some((m) => m.count > 0)) {
+    const maxM = Math.max(...months.map((m) => m.count), 1);
+    const loud = months.reduce((a, b) => (b.count > a.count ? b : a));
+    // The month we're in isn't over, so it can't be the quietest.
+    const done = months.filter((m) => m.count > 0 && !m.partial);
+    const quiet = done.length ? done.reduce((a, b) => (b.count < a.count ? b : a)) : loud;
+    const yearWord = g.periodLabel === 'All time' ? 'Your last months' : `Your ${g.periodLabel}`;
+    out.push({
+      key: 'months', colors: slideColors.months,
+      render: () => (
+        <View style={s.body}>
+          <Rise><T style={s.kicker}>{yearWord}, month by month</T></Rise>
+          <Rise delay={120}><T style={s.h2}>{loud.name} was the loudest. {quiet !== loud ? `${quiet.name}, the quietest.` : ''}</T></Rise>
+          <View style={{ gap: 5, marginTop: 16 }}>
+            {months.map((m, i) => (
+              <Rise key={`${m.label}${i}`} delay={200 + i * 45} style={s.monthRow}>
+                <T style={s.monthLabel}>{m.label}</T>
+                <View style={s.monthTrack}>
+                  <View style={[s.monthFill, { width: `${Math.max(m.count ? 3 : 0, (m.count / maxM) * 100)}%`, backgroundColor: m === loud ? colors.ink : 'rgba(27,21,53,0.35)' }]} />
+                </View>
+                <T style={s.monthCount}>{fmt(m.count)}</T>
+                <T style={s.monthTop} numberOfLines={1}>{m.top && g.memberCount > 1 ? firstName(m.top) : ''}</T>
+              </Rise>
+            ))}
+          </View>
+          <Rise delay={200 + months.length * 45}><T style={[s.axisText, { marginTop: 10, textAlign: 'right' }]}>{months[months.length - 1].partial ? `${months[months.length - 1].name} so far. ` : ''}Name = who sent the most that month</T></Rise>
+        </View>
+      ),
+    });
+  }
+
   if (g.duo) {
     const duo = g.duo;
     out.push({
@@ -280,7 +315,7 @@ function buildSlides(recap: Recap): Slide[] {
     render: () => (
       <View style={s.body}>
         <Rise><T style={s.kicker}>Your group personality{recap.vibe.ai ? ', written by AI' : ''}</T></Rise>
-        <Rise delay={120} style={{ marginTop: 14, marginBottom: 6 }}><Sticker emoji={recap.vibe.emoji} size={112} /></Rise>
+        <View style={{ marginTop: 4, marginBottom: 2 }}><Mascot source={mascots.hero} size={170} motion="bounce" pop delay={100} /></View>
         <Rise delay={220}><T style={s.h1} adjustsFontSizeToFit numberOfLines={3}>{recap.vibe.name}</T></Rise>
         <Rise delay={360}><T style={s.lead}>{recap.vibe.line}</T></Rise>
       </View>
@@ -328,6 +363,7 @@ export function StoryScreen({ recap, onDone, onClose }: { recap: Recap; onDone: 
           >
             {isLast ? (
               <View style={s.body} pointerEvents="box-none">
+                <View style={{ alignSelf: 'flex-start', marginBottom: 6 }}><Mascot source={mascots.hero} size={170} motion="bounce" pop /></View>
                 <Rise><T style={s.kicker}>One more thing</T></Rise>
                 <Rise delay={120}><T style={s.h1}>Everyone got a title.</T></Rise>
                 <Rise delay={260}><T style={s.lead}>{recap.cards.length} cards. Some of you won’t like yours.</T></Rise>
@@ -372,6 +408,12 @@ export function StoryScreen({ recap, onDone, onClose }: { recap: Recap; onDone: 
 }
 
 const s = StyleSheet.create({
+  monthRow: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 22 },
+  monthLabel: { width: 34, fontFamily: font.bold, fontSize: 14 },
+  monthTrack: { flex: 1, height: 14, borderRadius: 7, backgroundColor: 'rgba(27,21,53,0.08)', overflow: 'hidden' },
+  monthFill: { height: '100%', borderRadius: 7 },
+  monthCount: { width: 52, textAlign: 'right', fontFamily: font.bold, fontSize: 13.5 },
+  monthTop: { width: 64, fontFamily: font.body, fontSize: 13, opacity: 0.8 },
   body: { flex: 1, justifyContent: 'center' },
   kicker: { fontFamily: font.bold, fontSize: 16 },
   h1: { fontFamily: font.display, fontSize: 52, lineHeight: 52, letterSpacing: -2.2, marginTop: 8 },

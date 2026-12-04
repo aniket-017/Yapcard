@@ -13,7 +13,7 @@ export const LEVELS: { value: RoastLevel; label: string }[] = [
 ];
 
 export function SetupScreen({
-  chat, periods, periodIdx, onPeriod, level, onLevel, aiPossible, useAi, onUseAi, canSave, saveCopy, onSaveCopy, saving, onStart, onBack, working,
+  chat, periods, periodIdx, onPeriod, level, onLevel, aiPossible, useAi, onUseAi, onStart, onBack, working,
 }: {
   chat: ParsedChat;
   periods: Period[];
@@ -24,10 +24,6 @@ export function SetupScreen({
   aiPossible: boolean;
   useAi: boolean;
   onUseAi: (v: boolean) => void;
-  canSave: boolean;
-  saveCopy: boolean;
-  onSaveCopy: (v: boolean) => void;
-  saving: boolean;
   onStart: () => void;
   onBack: () => void;
   working: boolean;
@@ -47,7 +43,21 @@ export function SetupScreen({
       {periods.length > 1 && (
         <View style={s.block}>
           <Text style={s.label}>Which period?</Text>
-          <Chips options={periods.map((x, i) => ({ value: String(i), label: x.label }))} value={String(periodIdx)} onChange={(v) => onPeriod(Number(v))} />
+          <Chips
+            options={periods.map((x, i) => ({ value: String(i), label: x.kind === 'year' ? `${x.label} Wrapped` : x.label, kind: x.kind })).filter((o) => o.kind !== 'month')}
+            value={String(periodIdx)}
+            onChange={(v) => onPeriod(Number(v))}
+          />
+          {periods.some((x) => x.kind === 'month') && (
+            <>
+              <Text style={s.hint}>Or just one month</Text>
+              <Chips
+                options={periods.map((x, i) => ({ value: String(i), label: x.short || x.label, kind: x.kind })).filter((o) => o.kind === 'month')}
+                value={String(periodIdx)}
+                onChange={(v) => onPeriod(Number(v))}
+              />
+            </>
+          )}
         </View>
       )}
 
@@ -62,22 +72,10 @@ export function SetupScreen({
           <View style={{ flex: 1 }}>
             <Text style={s.label}>AI-written roasts</Text>
             <Text style={s.hint}>
-              Sends the stats and about 120 sample messages to our server with names, numbers and links removed. Off = everything stays on this phone.
+              Sends the stats and about 120 sample messages to our AI with names, numbers and links removed. Off = roasts are written on this phone.
             </Text>
           </View>
           <Switch value={useAi} onValueChange={onUseAi} trackColor={{ true: colors.mint, false: colors.panel2 }} thumbColor="#fff" />
-        </View>
-      )}
-
-      {canSave && (
-        <View style={[s.block, s.aiRow]}>
-          <View style={{ flex: 1 }}>
-            <Text style={s.label}>Save a copy on our server</Text>
-            <Text style={s.hint}>
-              Uploads the full chat file, including names and phone numbers. Kept for up to 30 days, then deleted. Off by default.
-            </Text>
-          </View>
-          <Switch value={saveCopy} onValueChange={onSaveCopy} disabled={working} trackColor={{ true: colors.mint, false: colors.panel2 }} thumbColor="#fff" />
         </View>
       )}
 
@@ -85,7 +83,7 @@ export function SetupScreen({
         {working ? (
           <View style={s.working}>
             <ActivityIndicator color={colors.mango} />
-            <Text style={s.workingText}>{saving ? 'Saving your file…' : useAi && aiPossible ? 'Writing your roasts…' : 'Crunching the numbers…'}</Text>
+            <Text style={s.workingText}>{useAi && aiPossible ? 'Writing your roasts…' : 'Crunching the numbers…'}</Text>
           </View>
         ) : (
           <Button label="Start the recap" onPress={onStart} />

@@ -5,7 +5,8 @@ import type { Recap, RoastLevel, ViewRef } from '../types';
 import { GroupPoster, MemberCard } from '../components/MemberCard';
 import { Button, Chips } from '../components/ui';
 import { colors, firstName, font } from '../theme';
-import { shareView } from '../lib/share';
+import { sendOnWhatsApp, shareView } from '../lib/share';
+import { memberCaption, posterCaption } from '../lib/captions';
 import { LEVELS } from './SetupScreen';
 
 export function CardsScreen({
@@ -17,7 +18,7 @@ export function CardsScreen({
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
 
   // Largest 9:16 card that fits between the header and the controls.
-  const maxH = H - insets.top - insets.bottom - 300;
+  const maxH = H - insets.top - insets.bottom - 368;
   const cardW = Math.max(220, Math.min(W - 64, 400, (maxH * 9) / 16));
   const cardH = (cardW * 16) / 9;
   const gap = 14;
@@ -100,6 +101,14 @@ export function CardsScreen({
           onPress={() => {
             if (card && hidden) reveal(card.name);
             else shareView(refFor(current.key), recap.stats.title);
+          }}
+        />
+        <Button
+          kind="whatsapp"
+          label="Send to the group"
+          onPress={() => {
+            if (card) reveal(card.name);
+            sendOnWhatsApp(card ? memberCaption(card, recap.stats.title) : posterCaption(recap));
           }}
         />
         <View style={s.levelRow}>

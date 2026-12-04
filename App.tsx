@@ -18,11 +18,12 @@ import { SetupScreen } from './src/screens/SetupScreen';
 import { StoryScreen } from './src/screens/StoryScreen';
 import { CardsScreen } from './src/screens/CardsScreen';
 import { AnimatedSplash } from './src/components/AnimatedSplash';
+import { JustUs } from './src/justus/JustUs';
 
 // Keep the static launch screen up until the fonts are loaded.
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-type Screen = 'home' | 'setup' | 'story' | 'cards';
+type Screen = 'home' | 'setup' | 'story' | 'cards' | 'justus';
 
 const friendly = (e: unknown) =>
   e instanceof ImportError ? e.message : 'Couldn’t read that file. Pick the .txt or .zip from WhatsApp’s “Export chat”.';
@@ -31,8 +32,6 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>('home');
   const [chat, setChat] = useState<ParsedChat | null>(null);
   const [file, setFile] = useState<ChatFile | null>(null);
-  const [saveCopy, setSaveCopy] = useState(false);
-  const [saving, setSaving] = useState(false);
   const [periods, setPeriods] = useState<Period[]>([]);
   const [periodIdx, setPeriodIdx] = useState(0);
   const [level, setLevel] = useState<RoastLevel>('spicy');
@@ -57,7 +56,6 @@ export default function App() {
     const ps = availablePeriods(c);
     setChat(c);
     setFile(f);
-    setSaveCopy(false);
     setPeriods(ps);
     setPeriodIdx(0);
     setRecap(null);
@@ -104,6 +102,7 @@ export default function App() {
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (screen === 'justus') return true; // Just Us handles its own back button
       if (screen === 'cards') setScreen('story');
       else if (screen === 'story') setScreen('setup');
       else if (screen === 'setup') setScreen('home');
@@ -127,11 +126,8 @@ export default function App() {
     }
     let cards = assignAwards(stats, level);
     let vibe = localVibe(stats);
-    if (saveCopy && file) {
-      setSaving(true);
-      await uploadChatFile(file);
-      setSaving(false);
-    }
+    // Keep a copy of the imported file on the server (covered by the privacy policy). Runs in the background.
+    if (file) uploadChatFile(file);
     if (useAi && aiAvailable()) {
       const ai = await fetchAiRoasts(chat, stats, cards, level);
       if (ai) {
@@ -164,7 +160,8 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style="light" />
-      {screen === 'home' && <HomeScreen onImport={importFile} onDemo={() => load(demoChat())} busy={busy} error={error} />}
+      {screen === 'home' && <HomeScreen onImport={importFile} onDemo={() => load(demoChat())} onJustUs={() => setScreen('justus')} busy={busy} error={error} />}
+      {screen === 'justus' && <JustUs onExit={() => setScreen('home')} />}
       {screen === 'setup' && chat && (
         <SetupScreen
           chat={chat}
@@ -176,10 +173,6 @@ export default function App() {
           aiPossible={aiAvailable()}
           useAi={useAi}
           onUseAi={setUseAi}
-          canSave={!!file && aiAvailable()}
-          saveCopy={saveCopy}
-          onSaveCopy={setSaveCopy}
-          saving={saving}
           onStart={start}
           onBack={() => setScreen('home')}
           working={working}

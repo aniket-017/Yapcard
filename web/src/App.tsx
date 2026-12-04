@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { APP_STORE_URL, PLAY_STORE_URL } from './config';
 import { ExampleCard, type Example } from './components/ExampleCard';
 import { SiteFooter } from './components/SiteFooter';
@@ -25,11 +25,27 @@ const FEATURES = [
   { emoji: '📱', color: 'var(--mint)', title: 'Made for Stories', text: 'Every slide and card shares as a 9:16 image that fits WhatsApp status and Instagram.' },
 ];
 
+// Links come from the server's stores.json (same file the /get link on every card uses), with config.ts as a fallback.
+let storesRequest: Promise<{ play: string; ios: string }> | null = null;
+function useStoreLinks() {
+  const [links, setLinks] = useState({ play: PLAY_STORE_URL, ios: APP_STORE_URL });
+  useEffect(() => {
+    storesRequest ||= fetch('/api/stores').then((r) => (r.ok ? r.json() : { play: '', ios: '' })).catch(() => ({ play: '', ios: '' }));
+    let live = true;
+    storesRequest.then((j) => live && setLinks({ play: j.play || PLAY_STORE_URL, ios: j.ios || APP_STORE_URL }));
+    return () => {
+      live = false;
+    };
+  }, []);
+  return links;
+}
+
 function StoreButtons() {
+  const { play, ios } = useStoreLinks();
   return (
     <div className="stores">
-      <StoreButton store="play" href={PLAY_STORE_URL} />
-      <StoreButton store="apple" href={APP_STORE_URL} />
+      <StoreButton store="play" href={play} />
+      <StoreButton store="apple" href={ios} />
     </div>
   );
 }
@@ -49,7 +65,7 @@ export function App() {
             <h1>Find out who your group chat really is.</h1>
             <p className="lead">Import a WhatsApp or Telegram chat. Everyone gets a title, a roast and a card to post.</p>
             <StoreButtons />
-            <p className="fine">Free on Android and iPhone. Your chat file never leaves your phone.</p>
+            <p className="fine">Free on Android and iPhone. No account needed.</p>
           </div>
           <div className="fan" aria-label="Example cards: The 2 a.m. Menace, The Chief Yapper, The Ghost">
             {EXAMPLES.map((c, i) => (
@@ -88,8 +104,8 @@ export function App() {
           <div className="privacy">
             <span className="privacy-icon" aria-hidden="true">🔒</span>
             <div>
-              <h2>Your chat stays on your phone</h2>
-              <p>Yapcard reads the export on your device. The file is only uploaded if you choose to save a copy on our server, and saved copies are deleted within 30 days. If you switch on AI roasts, only stats and a short sample are sent, with names, numbers and links removed first. <a href="/privacy">Read the privacy policy</a>.</p>
+              <h2>How we handle your chat</h2>
+              <p>Yapcard makes your recap on your phone. A copy of the chat file you import is saved on our server and deleted within 30 days. If you switch on AI roasts, only stats and a short sample are sent, with names, numbers and links removed first. <a href="/privacy">Read the privacy policy</a>.</p>
             </div>
           </div>
         </section>

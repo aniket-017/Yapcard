@@ -2,6 +2,10 @@ export const APP_NAME = 'Yapcard';
 export const APP_TAGLINE = 'Your group chat, wrapped';
 // Shown on every shared card.
 export const SHARE_LINK = 'yapcard.jasdigitaltechnologies.com';
+// Printed on every card: the server sends Android phones to Google Play, iPhones to the App Store (see server/stores.json).
+export const GET_LINK = `${SHARE_LINK}/get`;
+/** Full download link for a caption. `ref` shows up in Play install stats, e.g. "poster" or "card". */
+export const getUrl = (ref: string) => `https://${GET_LINK}/${ref}`;
 
 // Palette: a deep violet stage with sticker-bright colours on top.
 export const colors = {
@@ -38,6 +42,7 @@ export const slideColors: Record<string, [string, string]> = {
   hour: ['#5CC8FF', '#1B1535'],
   lang: ['#3EE6B0', '#1B1535'],
   day: ['#FFB627', '#1B1535'],
+  months: ['#FFD3E8', '#1B1535'],
   duo: ['#FF7A59', '#1B1535'],
   vibe: ['#B79CFF', '#1B1535'],
   outro: ['#FFB627', '#1B1535'],

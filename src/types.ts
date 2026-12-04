@@ -74,6 +74,7 @@ export type GroupStats = {
   topEmojis: { emoji: string; count: number }[];
   topWords: { word: string; count: number }[];
   duo: { a: string; b: string; count: number } | null;
+  months: { label: string; name: string; count: number; top: string | null; partial: boolean }[]; // oldest first, at most 12
 };
 
 export type RoastLevel = 'friendly' | 'spicy' | 'savage';

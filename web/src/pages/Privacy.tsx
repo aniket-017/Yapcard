@@ -18,8 +18,8 @@ export function Privacy() {
         <h2>The short version</h2>
         <ul>
           <li>
-            Your chat export is read on your phone. We only receive the file if you switch on <b>Save a copy on our server</b>, which is off by
-            default. Saved files are deleted within 30 days.
+            When you import a chat, the app works out your recap on your phone and also uploads a copy of the chat export file to our server.
+            Saved files are deleted within 30 days and are never shared with anyone.
           </li>
           <li>There are no accounts, no ads, no analytics and no tracking.</li>
           <li>
@@ -33,7 +33,7 @@ export function Privacy() {
         <p>
           When you import a WhatsApp or Telegram chat export, or share one to Yapcard, the app reads the file on your device to count messages,
           work out stats and pick a title for each member. The chat, the names in it and your recap are held in the app's memory and are cleared
-          when you close the app. Yapcard does not save your chat unless you choose to save a copy on our server (see section 3).
+          when you close the app. A copy of the export file you import is saved on our server (see section 3).
         </p>
         <p>
           Yapcard only opens the file you pick or share to it. It does not access your contacts, photos, camera, microphone, location or any
@@ -66,11 +66,11 @@ export function Privacy() {
         </p>
       </Section>
 
-      <Section title="3. Saving a copy of your chat (optional)">
+      <Section title="3. The copy of your chat we keep">
         <p>
-          The setup screen has a <b>Save a copy on our server</b> switch. It is off by default and resets to off for every chat you import. Only
-          if you switch it on, the app uploads the chat export file you picked or shared, exactly as it is, to our server over an encrypted
-          (HTTPS) connection before your recap is made. The demo chat is never uploaded.
+          When you import a chat or share one to Yapcard, the app uploads the chat export file you picked or shared, exactly as it is, to our
+          server over an encrypted (HTTPS) connection while your recap is made. The demo chat and the Just Us games are never uploaded. If you
+          don't want a chat uploaded, don't import it.
         </p>
         <p>
           The file is not anonymised. It contains everything in the export, including the names, phone numbers and messages of everyone in the
@@ -79,7 +79,7 @@ export function Privacy() {
         </p>
         <p>
           Saved files are deleted within 30 days of upload. To have your copy deleted sooner, email <Mail /> with the date and approximate time you
-          saved it.
+          imported it.
         </p>
       </Section>
 
@@ -88,6 +88,10 @@ export function Privacy() {
           To prevent abuse, our server keeps the IP address of each AI roast request and each saved chat file in memory for up to one hour so it
           can limit how many requests one network makes. It is not written to disk, not stored with the saved file, and not used for anything
           else.
+        </p>
+        <p>
+          The download link printed on shared cards checks only whether it was opened on Android or iPhone, to send you to the right store. It
+          stores nothing about you.
         </p>
         <p>
           Like any website, our hosting provider may keep standard server logs (IP address, time and page requested) for security and
@@ -116,7 +120,7 @@ export function Privacy() {
       <Section title="7. Other people in your chat">
         <p>
           A chat export contains messages from everyone in the group. Only import chats you are part of, think about your friends before you post
-          their cards publicly, and only save a copy on our server if you are comfortable sharing their messages with us.
+          their cards publicly, and only import a chat if you are comfortable sharing its messages with us (see section 3).
         </p>
       </Section>
 
@@ -129,9 +133,8 @@ export function Privacy() {
 
       <Section id="delete" title="9. Keeping and deleting your data">
         <p>
-          We don't keep your recap or any AI roast data. If you switched on <b>Save a copy on our server</b>, the chat file you uploaded is kept
-          for up to 30 days and then deleted. To have it deleted sooner, email <Mail /> with the date and approximate time you saved it. If you
-          never switched it on, there is nothing stored with us to delete.
+          We don't keep your recap or any AI roast data. The chat file uploaded when you imported a chat is kept for up to 30 days and then
+          deleted. To have it deleted sooner, email <Mail /> with the date and approximate time you imported it.
         </p>
         <p>
           To remove everything from your phone, close or uninstall the app, and delete the chat export from your phone's storage if you saved it
@@ -146,8 +149,7 @@ export function Privacy() {
         <p>
           Depending on where you live, laws such as India's Digital Personal Data Protection Act, the EU and UK GDPR, or California's CCPA give
           you the right to ask what personal data we hold about you, and to have it corrected or deleted. The only personal data we may hold is a
-          chat file you chose to save, for up to 30 days, or an email you sent us. You can ask about either, or withdraw your consent and have a
-          saved file deleted, at <Mail />.
+          chat file you imported, for up to 30 days, or an email you sent us. You can ask about either, or have a saved file deleted, at <Mail />.
         </p>
       </Section>
 

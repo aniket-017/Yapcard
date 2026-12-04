@@ -59,3 +59,33 @@ export function demoChat(): ParsedChat {
   messages.sort((a, b) => a.ts - b.ts);
   return { title: 'Weekend Plans (never happen)', source: 'whatsapp', messages };
 }
+
+// A made-up chat between two people for the Just Us demo.
+export function demoDuoChat(): ParsedChat {
+  const rand = rng(7);
+  const pick = <T,>(xs: T[]) => xs[Math.floor(rand() * xs.length)];
+  const year = new Date().getFullYear();
+  const start = new Date(year, 1, 14, 21, 12).getTime();
+  const end = Math.min(Date.now(), new Date(year, 11, 28).getTime());
+  const days = Math.max(40, Math.floor((end - start) / 86400000));
+  const A = 'Aarav';
+  const B = 'Meera';
+  const aLines = ['good morning ☀️', 'did you eat?', 'miss you already', 'call me when you’re free', 'I’m 5 min away (I’m not)', 'sorry sorry sorry', 'what are we eating tonight', 'you up?', 'ok but hear me out', 'love you ❤️', 'that was the best day', 'can’t stop thinking about that pasta', 'reached home', 'you’re so cute when you’re angry', 'goodnight babe 😴'];
+  const bLines = ['haha', 'hahaha stop 😂', 'goodnight 🥰', 'no YOU', 'ok', 'send pics', 'I told you so', 'miss you 💕', 'you’re late again', 'fine 🙄', 'babe look at this', 'this is literally us', 'sleep now', 'ily', 'sorry babe 🥺', 'good morning baby'];
+  const messages: Msg[] = [{ ts: start, author: A, text: 'hey, it was really nice meeting you today 🙂', kind: 'text' }, { ts: start + 240000, author: B, text: 'haha same! your friends are crazy', kind: 'text' }];
+  for (let d = 1; d < days; d++) {
+    if (d % 37 === 0) continue; // the occasional quiet day
+    const n = 6 + Math.floor(rand() * 22);
+    let t = start + d * 86400000 + (8 + Math.floor(rand() * 3)) * 3600000;
+    for (let i = 0; i < n; i++) {
+      const late = rand() < 0.12;
+      t += late ? 0 : Math.floor(rand() * 40 * 60000);
+      const who = rand() < 0.58 ? A : B;
+      const ts = late ? start + d * 86400000 + (24 + Math.floor(rand() * 2)) * 3600000 + Math.floor(rand() * 3600000) : t;
+      const media = rand() < 0.06;
+      messages.push({ ts, author: who, text: media ? '<Media omitted>' : pick(who === A ? aLines : bLines), kind: media ? 'media' : 'text' });
+    }
+  }
+  messages.sort((x, y) => x.ts - y.ts);
+  return { title: 'Meera ❤️', source: 'whatsapp', messages };
+}

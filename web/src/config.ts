@@ -6,4 +6,4 @@ export const APP_STORE_URL = '';
 export const DEVELOPER_NAME = 'JAS Digital Technologies';
 export const CONTACT_EMAIL = 'support@jasdigitaltechnologies.com';
 export const SITE_URL = 'https://yapcard.jasdigitaltechnologies.com';
-export const LEGAL_UPDATED = '11 November 2026';
+export const LEGAL_UPDATED = '3 December 2026';

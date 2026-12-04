@@ -1,12 +1,13 @@
 import React, { useEffect, useRef } from 'react';
-import { AccessibilityInfo, Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, StyleSheet, Text, View } from 'react-native';
+import { awardMascot } from '../mascots';
 import { colors, font } from '../theme';
 
 // The three cards that fan out: [colour, emoji, resting angle, resting x, resting y]
 const CARDS: [string, string, number, number, number][] = [
-  ['#5B4BD6', '🦉', -14, -78, 10],
-  ['#FFB627', '👻', 14, 78, 10],
-  ['#FF5FA2', '🗣️', 0, 0, -14], // drawn last so it sits on top
+  ['#5B4BD6', 'nightowl', -14, -78, 10],
+  ['#FFB627', 'ghost', 14, 78, 10],
+  ['#FF5FA2', 'yapper', 0, 0, -14], // drawn last so it sits on top
 ];
 
 const CARD_W = 104;
@@ -82,7 +83,7 @@ export function AnimatedSplash({ onDone }: { onDone: () => void }) {
               },
             ]}
           >
-            <View style={s.badge}><Text style={s.emoji}>{emoji}</Text></View>
+            <Image source={awardMascot(emoji)} style={{ width: 84, height: 84, marginBottom: -4 }} resizeMode="contain" />
             <View style={s.line} />
             <View style={[s.line, { width: '55%' }]} />
           </Animated.View>

@@ -1,4 +1,4 @@
-import { Alert, Platform } from 'react-native';
+import { Alert, Linking, Platform } from 'react-native';
 import type { RefObject } from 'react';
 import type { ViewRef } from '../types';
 import * as Sharing from 'expo-sharing';
@@ -41,5 +41,26 @@ export async function takeIncomingShare(): Promise<{ uri: string; name: string |
     return pick?.contentUri ? { uri: pick.contentUri, name: pick.originalName } : null;
   } catch {
     return null;
+  }
+}
+
+/**
+ * Opens WhatsApp with the text ready to send, so the person only picks the group.
+ * Falls back to wa.me (WhatsApp Web or the store) when the app isn't installed.
+ */
+export async function sendOnWhatsApp(text: string): Promise<void> {
+  const q = encodeURIComponent(text);
+  if (Platform.OS !== 'web') {
+    try {
+      await Linking.openURL(`whatsapp://send?text=${q}`);
+      return;
+    } catch {
+      // not installed: fall through to the web link
+    }
+  }
+  try {
+    await Linking.openURL(`https://wa.me/?text=${q}`);
+  } catch {
+    Alert.alert('Couldn’t open WhatsApp');
   }
 }

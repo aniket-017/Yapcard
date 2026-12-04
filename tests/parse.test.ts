@@ -136,13 +136,22 @@ test('awards: one per member, unique, and they fit the personalities', () => {
   assert.notEqual(savage[0].roast, cards[0].roast);
 });
 
-test('periods: this-year option appears only for multi-year chats', () => {
+test('periods: year first, all time for older chats, then busy months', () => {
   const chat = demoChat();
-  assert.equal(availablePeriods(chat).length, 1);
+  const ps = availablePeriods(chat);
+  assert.equal(ps[0].kind, 'year');
+  assert.ok(ps.filter((p) => p.kind === 'month').every((p) => p.short && p.label.endsWith(ps[0].label)));
   const old = { ...chat, messages: [{ ts: new Date(2020, 0, 1).getTime(), author: 'A', text: 'x', kind: 'text' as const }, ...chat.messages] };
-  const ps = availablePeriods(old);
-  assert.equal(ps.length, 2);
-  assert.equal(computeStats(old, ps[0])!.totalMessages, chat.messages.length);
+  const ps2 = availablePeriods(old);
+  assert.equal(ps2[1].kind, 'all');
+  const y = computeStats(old, ps2[0])!;
+  assert.ok(y.months.length >= 3 && y.months.length <= 12);
+  assert.equal(y.months[0].label, 'Jan');
+  assert.equal(y.months.reduce((a, m) => a + m.count, 0), y.totalMessages);
+  const month = ps2.find((p) => p.kind === 'month');
+  if (month) assert.equal(computeStats(old, month)!.months.length, 0);
+  const tiny = { ...chat, messages: chat.messages.slice(0, 10) };
+  assert.deepEqual(availablePeriods(tiny).map((p) => p.kind), ['all']);
 });
 
 test('AI payload contains no real names, numbers or links', () => {
@@ -159,4 +168,30 @@ test('AI payload contains no real names, numbers or links', () => {
   assert.ok(!/98765|a@b\.com|x\.com/.test(s), 'contact details leaked');
   assert.equal(Object.keys(names).length, 2);
   assert.ok(payload.sample.length > 0 && payload.sample.length <= 120);
+});
+
+import { computeDuo, pickPair, pickSaidIt, DuoError } from '../src/lib/duo';
+import { demoDuoChat } from '../src/lib/demoChat';
+
+test('just us: duo stats on the demo chat', () => {
+  const d = computeDuo(demoDuoChat());
+  assert.equal(d.a.messages + d.b.messages, d.totalMessages);
+  assert.ok(d.chemistry >= 35 && d.chemistry <= 99);
+  assert.ok(d.first && /nice meeting you/.test(d.first.text));
+  assert.ok(d.a.love + d.b.love > 0);
+  assert.ok(d.title.name.length > 0);
+  console.log(d.title, d.chemistry, d.a.name, d.a.starters, d.b.starters, d.a.petName, d.b.petName);
+});
+
+test('just us: group chats are refused, 2-person chats accepted', () => {
+  assert.throws(() => pickPair(demoChat()), DuoError);
+  assert.deepEqual(pickPair(demoDuoChat()).sort(), ['Aarav', 'Meera']);
+});
+
+test('just us: who said it rounds are real lines from both people', () => {
+  const chat = demoDuoChat();
+  const r = pickSaidIt(chat, ['Aarav', 'Meera'], 10, 123);
+  assert.equal(r.length, 10);
+  assert.ok(r.some((x) => x.author === 'Aarav') && r.some((x) => x.author === 'Meera'));
+  for (const x of r) assert.ok(chat.messages.some((m) => m.author === x.author && m.text === x.text));
 });

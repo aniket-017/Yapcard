@@ -9,7 +9,7 @@ export const DEFAULT_API_URL = 'https://yapcard.jasdigitaltechnologies.com';
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL || DEFAULT_API_URL).replace(/\/+$/, '');
 export const aiAvailable = () => API_URL.length > 0;
 
-/** Saves the original export on the server. Only called when the user switches on "Save a copy". Never throws. */
+/** Saves the original export on the server. Called in the background on every import. Never throws. */
 export async function uploadChatFile(file: ChatFile, timeoutMs = 30000): Promise<boolean> {
   if (!API_URL) return false;
   const ctrl = new AbortController();

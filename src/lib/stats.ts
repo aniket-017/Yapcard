@@ -52,21 +52,83 @@ function topN<K>(map: Map<K, number>, n: number): [K, number][] {
   return [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
 }
 
-export type Period = { label: string; from: number; to: number };
+/** `kind` decides where the setup screen shows it; `short` is the chip label for a month. */
+export type Period = { label: string; from: number; to: number; kind?: 'year' | 'all' | 'month'; short?: string };
 
-/** "This year" when the current year has enough messages, otherwise the whole chat. */
+export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MIN_YEAR_MSGS = 50;
+const MIN_MONTH_MSGS = 30;
+
+/**
+ * The year ("2026", picked first so every recap is a "2026 Wrapped"), all time when the chat is older,
+ * then each month of that year with enough messages.
+ */
 export function availablePeriods(chat: ParsedChat, now = Date.now()): Period[] {
   const msgs = chat.messages;
   if (!msgs.length) return [];
-  const all: Period = { label: 'All time', from: msgs[0].ts, to: msgs[msgs.length - 1].ts + 1 };
+  const all: Period = { label: 'All time', from: msgs[0].ts, to: msgs[msgs.length - 1].ts + 1, kind: 'all' };
   const lastYear = new Date(msgs[msgs.length - 1].ts).getFullYear();
   const year = Math.min(lastYear, new Date(now).getFullYear());
   const from = new Date(year, 0, 1).getTime();
   const to = new Date(year + 1, 0, 1).getTime();
-  const inYear = msgs.filter((m) => m.ts >= from && m.ts < to).length;
+  const counts = new Array(12).fill(0);
+  let inYear = 0;
+  for (const m of msgs) {
+    if (m.ts < from || m.ts >= to) continue;
+    inYear++;
+    counts[new Date(m.ts).getMonth()]++;
+  }
+  if (inYear < MIN_YEAR_MSGS) return [all];
   const firstYear = new Date(msgs[0].ts).getFullYear();
-  if (firstYear < year && inYear >= 200) return [{ label: String(year), from, to }, all];
-  return [all];
+  const out: Period[] = [{ label: String(year), from, to, kind: 'year' }];
+  if (firstYear < year) out.push(all);
+  counts.forEach((n, mo) => {
+    if (n >= MIN_MONTH_MSGS) {
+      out.push({
+        label: `${MONTHS[mo]} ${year}`, short: MONTHS[mo].slice(0, 3), kind: 'month',
+        from: new Date(year, mo, 1).getTime(), to: new Date(year, mo + 1, 1).getTime(),
+      });
+    }
+  });
+  return out;
+}
+
+/** Messages per calendar month (Jan to Dec for a year), with who sent the most each month. */
+function monthBreakdown(msgs: Msg[], period?: Period, now = Date.now()): GroupStats['months'] {
+  if (period?.kind === 'month' || msgs.length < 2) return [];
+  const key = (ts: number) => {
+    const d = new Date(ts);
+    return d.getFullYear() * 12 + d.getMonth();
+  };
+  const per = new Map<number, Map<string, number>>();
+  for (const m of msgs) {
+    const k = key(m.ts);
+    let a = per.get(k);
+    if (!a) per.set(k, (a = new Map()));
+    a.set(m.author, (a.get(m.author) || 0) + 1);
+  }
+  let first = key(msgs[0].ts);
+  let last = key(msgs[msgs.length - 1].ts);
+  if (period?.kind === 'year') {
+    const y = new Date(period.from).getFullYear();
+    first = y * 12;
+    last = Math.max(last, first);
+  }
+  first = Math.max(first, last - 11); // at most the last 12 months
+  const thisMonth = key(now);
+  const out: GroupStats['months'] = [];
+  for (let k = first; k <= last; k++) {
+    const a = per.get(k);
+    const top = a ? topN(a, 1)[0] : undefined;
+    out.push({
+      label: MONTHS[k % 12].slice(0, 3),
+      name: MONTHS[k % 12],
+      count: a ? [...a.values()].reduce((x, y) => x + y, 0) : 0,
+      top: top ? top[0] : null,
+      partial: k === thisMonth,
+    });
+  }
+  return out;
 }
 
 type Acc = MemberStats & { emojiMap: Map<string, number>; replyTimes: number[]; days: Set<number>; lastTs: number };
@@ -253,5 +315,6 @@ export function computeStats(chat: ParsedChat, period?: Period): GroupStats | nu
     topEmojis: topN(emojiAll, 5).map(([emoji, count]) => ({ emoji, count })),
     topWords: topN(wordAll, 6).map(([word, count]) => ({ word, count })),
     duo,
+    months: monthBreakdown(msgs, period),
   };
 }

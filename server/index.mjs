@@ -1,8 +1,11 @@
 // Yapcard roast server: no dependencies. Needs Node 20+.
 //   POST /api/roast   { level, group, members[], sample[] }  ->  { members:[{id, roast}], vibe:{name, line, emoji} }
 //   POST /api/upload  raw chat export bytes, X-File-Name header  ->  { ok: true }
+//   GET  /get[/<ref>]  smart download link printed on every card: Android -> Google Play, iPhone/iPad -> App Store,
+//                      anything else (or a store link not set yet) -> the landing page. Links live in stores.json.
+//   GET  /api/stores   { play, ios } so the landing page buttons use the same links
 // The roast request carries stats and a short sample with names already replaced by P1, P2… and is never stored.
-// /api/upload is only called when the user switches on "Save a copy on our server". It writes the file to
+// /api/upload is called in the background for every imported chat. It writes the file to
 // UPLOAD_DIR/<date>/ with owner-only permissions; files are deleted by hand after 30 days (see README).
 // Request bodies and file names are never logged.
 // Also serves the landing page built from web/ into ./public (cd web && npm run build).
@@ -209,12 +212,54 @@ async function serveStatic(req, res, urlPath) {
   return true;
 }
 
-const health = () => ({ ok: true, model: MODEL, key: KEY ? 'set' : 'missing' });
+// Store links: edit server/stores.json after the listings go live (read on every request, so no restart needed).
+// PLAY_STORE_URL / APP_STORE_URL in .env override the file.
+const STORES_FILE = fileURLToPath(new URL('./stores.json', import.meta.url));
+async function storeLinks() {
+  let j = {};
+  try {
+    j = JSON.parse(await readFile(STORES_FILE, 'utf8'));
+  } catch {
+    // no file yet: both links empty
+  }
+  const ok = (u) => (typeof u === 'string' && /^https:\/\//.test(u.trim()) ? u.trim() : '');
+  return { play: ok(process.env.PLAY_STORE_URL || j.play), ios: ok(process.env.APP_STORE_URL || j.ios) };
+}
+
+/** Which store a visitor should go to, from the User-Agent. Desktop and link-preview bots get null. */
+function platformOf(ua) {
+  if (/android/i.test(ua)) return 'android';
+  if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+  return null;
+}
+
+const clicks = { android: 0, ios: 0, other: 0 }; // counts only, since the last restart
+
+async function smartLink(req, res, path) {
+  const ua = String(req.headers['user-agent'] || '');
+  const platform = platformOf(ua);
+  clicks[platform || 'other']++;
+  const { play, ios } = await storeLinks();
+  const ref = (path.split('/')[2] || '').replace(/[^a-z0-9-]/gi, '').slice(0, 20);
+  let to = '/#download';
+  if (platform === 'android' && play) {
+    // Play passes `referrer` to the install, so you can see which card brought people in.
+    to = ref && !/[?&]referrer=/.test(play) ? `${play}${play.includes('?') ? '&' : '?'}referrer=${encodeURIComponent(`utm_source=yapcard&utm_content=${ref}`)}` : play;
+  } else if (platform === 'ios' && ios) {
+    to = ios;
+  }
+  res.writeHead(302, { Location: to, 'Cache-Control': 'no-store', Vary: 'User-Agent' });
+  res.end();
+}
+
+const health = () => ({ ok: true, model: MODEL, key: KEY ? 'set' : 'missing', downloadClicks: clicks });
 
 const server = http.createServer(async (req, res) => {
   const path = (req.url || '').split('?')[0];
   if (req.method === 'OPTIONS') return send(res, 204, {});
   if (req.method === 'GET' && path === '/health') return send(res, 200, health());
+  if ((req.method === 'GET' || req.method === 'HEAD') && (path === '/get' || path.startsWith('/get/'))) return smartLink(req, res, path);
+  if (req.method === 'GET' && path === '/api/stores') return send(res, 200, await storeLinks());
   if ((req.method === 'GET' || req.method === 'HEAD') && !path.startsWith('/api/')) {
     try {
       if (await serveStatic(req, res, path)) return;

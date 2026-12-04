@@ -4,6 +4,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { MemberCardData, MemberStats } from '../types';
 import { MemberCard } from '../components/MemberCard';
 import { Button } from '../components/ui';
+import { Mascot } from '../components/Mascot';
+import { mascots } from '../mascots';
+import { us, usFont } from '../justus/theme';
 import { colors, font, SHARE_LINK } from '../theme';
 
 const LINKS = [['Privacy', '/privacy'], ['Terms', '/terms'], ['Support', '/support']] as const;
@@ -23,8 +26,8 @@ const SAMPLES = [
 ];
 
 export function HomeScreen({
-  onImport, onDemo, busy, error,
-}: { onImport: () => void; onDemo: () => void; busy: boolean; error: string | null }) {
+  onImport, onDemo, onJustUs, busy, error,
+}: { onImport: () => void; onDemo: () => void; onJustUs: () => void; busy: boolean; error: string | null }) {
   const insets = useSafeAreaInsets();
   const steps = Platform.OS === 'ios' ? STEPS_IOS : STEPS_ANDROID;
   const w = 128;
@@ -32,9 +35,12 @@ export function HomeScreen({
   return (
     <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={[s.wrap, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 28 }]}>
       <View>
-        <Text style={s.logo}>yapcard</Text>
+        <View style={s.topRow}>
+          <Text style={s.logo}>yapcard</Text>
+          <Mascot source={mascots.wave} size={64} motion="bounce" />
+        </View>
         <Text style={s.h1}>Find out who your group chat really is.</Text>
-        <Text style={s.sub}>Import a chat. Everyone gets a title, a roast and a card to post.</Text>
+        <Text style={s.sub}>Your group chat’s {new Date().getFullYear()}, wrapped. Everyone gets a title, a roast and a card to post.</Text>
       </View>
 
       <View style={[s.fan, { height: h + 26 }]} accessibilityLabel="Example cards: The 2 a.m. Menace, The Chief Yapper, The Ghost">
@@ -67,6 +73,16 @@ export function HomeScreen({
         {error && <Text style={s.error} accessibilityRole="alert">{error}</Text>}
       </View>
 
+      <Pressable onPress={onJustUs} accessibilityRole="button" accessibilityLabel="Open Just Us, for the two of you" style={({ pressed }) => [s.justUs, pressed && { transform: [{ scale: 0.98 }] }]}>
+        <View style={{ flex: 1 }}>
+          <Text style={s.juKicker}>New</Text>
+          <Text style={s.juTitle}>Just Us</Text>
+          <Text style={s.juText}>For the two of you. Texting chemistry score, “Who said it?” and “Who’s more likely?” games.</Text>
+          <Text style={s.juCta}>Open Just Us</Text>
+        </View>
+        <Mascot source={mascots.pair} size={128} motion="float" />
+      </Pressable>
+
       <View style={s.panel}>
         <Text style={s.panelTitle}>How to get your chat</Text>
         {steps.map((t, i) => (
@@ -78,7 +94,7 @@ export function HomeScreen({
         <Text style={s.note}>On Telegram, export the chat as JSON from Telegram Desktop and import result.json.</Text>
       </View>
 
-      <Text style={s.privacy}>Your chat is read on this phone. It's only uploaded if you choose to save a copy.</Text>
+      <Text style={s.privacy}>By importing a chat you agree to our privacy policy and terms.</Text>
 
       <View style={s.links}>
         {LINKS.map(([label, path]) => (
@@ -93,6 +109,12 @@ export function HomeScreen({
 
 const s = StyleSheet.create({
   wrap: { paddingHorizontal: 24, gap: 26, maxWidth: 520, width: '100%', alignSelf: 'center' },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: -14 },
+  justUs: { backgroundColor: us.bg, borderRadius: 26, padding: 18, paddingRight: 8, flexDirection: 'row', alignItems: 'center', borderWidth: 2, borderColor: us.rose },
+  juKicker: { color: us.peach, fontFamily: font.bold, fontSize: 13 },
+  juTitle: { color: us.text, fontFamily: usFont.serif, fontSize: 32, lineHeight: 36 },
+  juText: { color: us.dim, fontFamily: font.body, fontSize: 14, lineHeight: 19, marginTop: 4 },
+  juCta: { color: us.rose, fontFamily: font.display, fontSize: 16, marginTop: 10 },
   logo: { color: colors.mango, fontFamily: font.display, fontSize: 24, letterSpacing: -0.8 },
   h1: { color: colors.text, fontFamily: font.display, fontSize: 42, lineHeight: 43, letterSpacing: -1.6, marginTop: 18 },
   sub: { color: colors.dim, fontFamily: font.body, fontSize: 17, lineHeight: 24, marginTop: 12 },

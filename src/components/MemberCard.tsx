@@ -2,9 +2,11 @@ import React, { forwardRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import type { GroupStats, GroupVibe, MemberCardData, ViewRef } from '../types';
 import { colors, firstName, fmt, font, pctLabel } from '../theme';
-import { Sticker, Watermark } from './ui';
+import { Watermark } from './ui';
+import { Mascot } from './Mascot';
+import { awardMascot } from '../mascots';
 
-type CardProps = { card: MemberCardData; groupTitle: string; period: string; width: number; height: number };
+type CardProps = { card: MemberCardData; groupTitle: string; period: string; width: number; height: number; animate?: boolean };
 
 const isDark = (fg: string) => fg !== colors.ink;
 
@@ -12,7 +14,7 @@ const isDark = (fg: string) => fg !== colors.ink;
  * One person's title card, 9:16 so it drops straight into a Story or status.
  * Built like a die-cut sticker: flat colour, thick white edge, the roast in a chat bubble.
  */
-export const MemberCard = forwardRef<ViewRef, CardProps>(({ card, groupTitle, period, width, height }, ref) => {
+export const MemberCard = forwardRef<ViewRef, CardProps>(({ card, groupTitle, period, width, height, animate = true }, ref) => {
   const k = width / 340; // everything scales with the card
   const [bg, fg] = card.colors;
   const tile = isDark(fg) ? 'rgba(255,255,255,0.12)' : 'rgba(27,21,53,0.1)';
@@ -34,7 +36,10 @@ export const MemberCard = forwardRef<ViewRef, CardProps>(({ card, groupTitle, pe
       </View>
 
       <View style={{ flex: 1, justifyContent: 'center' }}>
-        <Sticker emoji={card.emoji} size={92 * k} />
+        <View style={{ width: 118 * k, height: 118 * k, marginLeft: -6 * k, marginBottom: -6 * k, alignItems: 'center', justifyContent: 'center' }}>
+          <View style={{ position: 'absolute', width: 96 * k, height: 96 * k, borderRadius: 48 * k, backgroundColor: 'rgba(255,255,255,0.32)' }} />
+          <Mascot source={awardMascot(card.awardId)} size={118 * k} motion={animate ? 'bob' : 'none'} delay={card.name.length * 137} label={card.title} />
+        </View>
         <Text style={{ fontFamily: font.bold, fontSize: 21 * k, color: fg, marginTop: 14 * k }} numberOfLines={1}>{card.name} is</Text>
         <Text
           style={{ fontFamily: font.display, fontSize: 40 * k, lineHeight: 41 * k, letterSpacing: -1.4 * k, color: fg, marginTop: 2 * k }}
@@ -80,7 +85,7 @@ export const GroupPoster = forwardRef<ViewRef, PosterProps>(({ stats, cards, vib
   const k = width / 340;
   const shown = cards.slice(0, 8);
   const dense = shown.length > 6;
-  const dot = (dense ? 34 : 40) * k;
+  const dot = (dense ? 36 : 42) * k;
   return (
     <View
       ref={ref}
@@ -98,8 +103,8 @@ export const GroupPoster = forwardRef<ViewRef, PosterProps>(({ stats, cards, vib
       <View style={{ flex: 1, justifyContent: 'center', gap: (dense ? 7 : 10) * k }}>
         {shown.map((c, i) => (
           <View key={c.name} style={s.row}>
-            <View style={{ width: dot, height: dot, borderRadius: dot / 2, backgroundColor: c.colors[0], alignItems: 'center', justifyContent: 'center', transform: [{ rotate: i % 2 ? '6deg' : '-6deg' }] }}>
-              <Text style={{ fontSize: dot * 0.52, lineHeight: dot * 0.68 }}>{c.emoji}</Text>
+            <View style={{ width: dot, height: dot, borderRadius: dot / 2, backgroundColor: c.colors[0], alignItems: 'center', justifyContent: 'center' }}>
+              <Mascot source={awardMascot(c.awardId)} size={dot * 1.25} motion="bob" delay={i * 230} />
             </View>
             <View style={{ flex: 1, marginLeft: 10 * k }}>
               <Text style={{ fontFamily: font.display, fontSize: (dense ? 14 : 15.5) * k, letterSpacing: -0.3 * k, color: colors.text }} numberOfLines={1}>{firstName(c.name)}</Text>

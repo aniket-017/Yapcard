@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
-import { colors, fmt, font, SHARE_LINK } from '../theme';
+import { colors, fmt, font, GET_LINK } from '../theme';
 
-type Kind = 'primary' | 'outline' | 'ink';
+type Kind = 'primary' | 'outline' | 'ink' | 'whatsapp';
 
 /** primary = the one main action on a screen; outline = secondary; ink = on bright slides. */
 export function Button({
@@ -19,12 +19,13 @@ export function Button({
         kind === 'primary' && s.btnPrimary,
         kind === 'outline' && s.btnOutline,
         kind === 'ink' && s.btnInk,
+        kind === 'whatsapp' && s.btnWa,
         pressed && { transform: [{ translateY: 2 }], borderBottomWidth: kind === 'outline' ? 2 : 2 },
         disabled && { opacity: 0.5 },
         style,
       ]}
     >
-      <Text style={[s.btnText, kind !== 'primary' && { color: colors.text }]}>{label}</Text>
+      <Text style={[s.btnText, kind !== 'primary' && kind !== 'whatsapp' && { color: colors.text }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -100,7 +101,7 @@ export function Watermark({ color = colors.text, scale = 1 }: { color?: string; 
   return (
     <View style={s.wm}>
       <Text style={{ fontFamily: font.display, fontSize: 18 * scale, letterSpacing: -0.5 * scale, color }}>yapcard</Text>
-      <Text style={{ fontFamily: font.bold, fontSize: 11 * scale, color, opacity: 0.8 }}>Wrap your group chat at {SHARE_LINK}</Text>
+      <Text style={{ fontFamily: font.bold, fontSize: 11 * scale, color, opacity: 0.8 }}>Get yours at {GET_LINK}</Text>
     </View>
   );
 }
@@ -111,6 +112,7 @@ const s = StyleSheet.create({
   btnPrimary: { backgroundColor: colors.mango, borderBottomWidth: 5, borderBottomColor: '#C98A00' },
   btnOutline: { borderWidth: 2, borderColor: colors.faint },
   btnInk: { backgroundColor: colors.ink },
+  btnWa: { backgroundColor: '#25D366', borderBottomWidth: 5, borderBottomColor: '#128C4A' },
   btnText: { fontFamily: font.display, fontSize: 18, letterSpacing: -0.3, color: colors.ink },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingHorizontal: 16, minHeight: 44, borderRadius: 14, backgroundColor: colors.panel2, justifyContent: 'center' },
