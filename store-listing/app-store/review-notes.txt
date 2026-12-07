@@ -1,0 +1,28 @@
+1. SCREEN RECORDING
+Recorded on a physical iPhone running the latest iOS, starting from launching the app: [PASTE THE GOOGLE DRIVE LINK HERE, or "attached in the Attachment field"]
+The recording shows: launching the app, the demo recap, importing a real WhatsApp chat export, the recap and cards, sharing a card, and the Just Us section with both games.
+Yapcard has no accounts, no login, no user-generated content shared between users, and no paid content or In-App Purchases, so there are no registration, deletion, reporting or purchase flows to show.
+
+2. PURPOSE AND AUDIENCE
+Yapcard is a fun "year in review" for group chats, made for friend groups, families and couples (13+). People export a chat from WhatsApp (or Telegram) and Yapcard turns it into a story-style recap: who sends the most messages, who replies fastest, busiest hours, month-by-month activity, top emojis, and a title card for every member (for example "The Chief Yapper" or "The Ghost"). The Just Us section does the same for a one-to-one chat (texting "chemistry", who texts first) and has two small games for two people. The value is entertainment and something fun to share back with the group; there is no social network, feed or messaging inside the app.
+
+3. HOW TO TEST
+No login is needed.
+- Quick test: on the home screen tap "Try it with a demo chat", then "Start the recap". Tap the right side of the screen to move through the slides, then "Reveal the cards". Swipe between cards and tap "Share".
+- Real import: save the attached sample file "WhatsApp Chat with Weekend Plans.txt" to the Files app, tap "Import a chat export" and choose it. In normal use, people open a chat in WhatsApp, tap the chat name > Export Chat > Without Media, and share the file to Yapcard (the app includes a Share extension for this).
+- Just Us: tap "Open Just Us" on the home screen, then "Demo" on "Our chat, wrapped". "Who's more likely?" works with no chat at all: tap "Play now".
+- AI roasts: on the setup screen after picking a chat, the "AI-written roasts" switch controls whether roast lines are written by AI.
+
+4. EXTERNAL SERVICES
+- Our own server (yapcard.jasdigitaltechnologies.com), hosted by us, which receives a copy of imported group chat files (deleted within 30 days) and relays AI requests.
+- Google Gemini API (Google), used only when "AI-written roasts" is on, to write short roast lines. It receives statistics and a sample of about 120 messages with names, phone numbers, emails and links removed. Nothing from these requests is stored.
+No other services: no analytics, no advertising, no login provider, no payment processor.
+
+5. REGIONS
+The app works the same in every region where it is offered. There are no regional differences in features or content.
+
+6. REGULATED INDUSTRY OR THIRD-PARTY MATERIAL
+Not applicable. The app is not in a regulated industry and contains no protected third-party material. It only reads chat exports that users create from their own chats. Yapcard is not affiliated with WhatsApp, Meta or Telegram and does not use their logos.
+
+Privacy policy: https://yapcard.jasdigitaltechnologies.com/privacy
+Support: https://yapcard.jasdigitaltechnologies.com/support
