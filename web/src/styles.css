@@ -585,6 +585,236 @@ a.logo {
   margin-top: 10px;
 }
 
+/* Nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-plain {
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 14px;
+  color: #ff8fb6;
+}
+
+.nav-plain:hover {
+  text-decoration: underline;
+}
+
+/* Just Us: plum and rose, like the section in the app */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-700-italic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.justus {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+  padding: 32px 24px;
+  border-radius: 32px;
+  background: radial-gradient(120% 90% at 85% 20%, #552452 0%, #3e1940 45%, #2a0e2b 100%);
+  color: #fff1ec;
+}
+
+.justus-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(54px, 9vw, 84px);
+  letter-spacing: -0.02em;
+  color: #ff6b9a;
+}
+
+.section .justus-name {
+  font-size: clamp(54px, 9vw, 84px);
+}
+
+.justus-sub {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(24px, 3.4vw, 32px);
+  margin-top: 4px;
+}
+
+.justus-lead {
+  color: #e2b8c8;
+  font-size: 18px;
+  margin-top: 16px;
+  max-width: 520px;
+}
+
+.justus-list {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.justus-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: rgba(255, 211, 222, 0.08);
+  border: 1px solid rgba(255, 179, 200, 0.18);
+  border-radius: 20px;
+  padding: 14px 16px;
+}
+
+.justus-list img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.justus-list h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: #fff1ec;
+}
+
+.justus-list p {
+  color: #e2b8c8;
+  font-size: 15.5px;
+  margin-top: 4px;
+}
+
+.justus-fine {
+  color: #b88aa8;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.duo-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.duo-card {
+  width: min(78%, 280px);
+  aspect-ratio: 9 / 16;
+  border-radius: 32px;
+  background: linear-gradient(170deg, #ffd3de 0%, #ffb3c8 100%);
+  color: #2a0e2b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 22px 20px 18px;
+  transform: rotate(3deg);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.duo-names {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.duo-mascot {
+  width: 62%;
+  height: auto;
+  margin-top: 6px;
+}
+
+.duo-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  margin-top: 4px;
+}
+
+.duo-line {
+  font-size: 13.5px;
+  margin-top: 8px;
+  opacity: 0.8;
+  max-width: 230px;
+}
+
+.duo-score {
+  margin-top: 14px;
+  background: #2a0e2b;
+  color: #fff1ec;
+  border-radius: 18px;
+  padding: 8px 18px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.duo-score b {
+  font-size: 30px;
+}
+
+.duo-score span {
+  font-size: 12px;
+  color: #ffb3c8;
+}
+
+.duo-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.duo-tiles div {
+  background: rgba(42, 14, 43, 0.08);
+  border-radius: 12px;
+  padding: 8px 4px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.duo-tiles b {
+  font-size: 17px;
+}
+
+.duo-tiles span {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.duo-wm {
+  margin-top: 10px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.duo-wm span {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-style: normal;
+  font-size: 11px;
+}
+
+@media (min-width: 860px) {
+  .duo-card {
+    width: min(100%, 320px);
+  }
+
+  .justus {
+    grid-template-columns: 1.2fr 1fr;
+    padding: 56px;
+  }
+}
+
 @media (min-width: 720px) {
   .steps {
     grid-template-columns: repeat(3, 1fr);

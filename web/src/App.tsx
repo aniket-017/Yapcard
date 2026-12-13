@@ -16,6 +16,12 @@ const STEPS = [
   { title: 'Post the receipts', text: 'Tap through the story, reveal everyone\'s title and share the cards to Stories and WhatsApp status.' },
 ];
 
+const US_GAMES = [
+  { img: '/mascots/duo-lovebirds.png', title: 'Our chat, wrapped', text: 'How it started, who texts first, who replies faster, who says "miss you" more, and a texting chemistry score out of 100.' },
+  { img: '/mascots/think.png', title: 'Who said it?', text: 'Real lines from your chat, one at a time. Guess which of you sent each one, then share your score.' },
+  { img: '/mascots/duo-twins.png', title: 'Who’s more likely?', text: 'No chat needed. Answer in secret on one phone, then see how in sync you really are.' },
+];
+
 const FEATURES = [
   { emoji: '📖', color: 'var(--lilac)', title: 'Story-style recap', text: 'Tap through your group\'s year: total messages, busiest hour, top emojis, the longest silence.' },
   { emoji: '🤔', color: 'var(--sky)', title: '"Guess who" rounds', text: 'Every reveal starts with a question, so the phone gets passed around the room.' },
@@ -55,7 +61,10 @@ export function App() {
     <>
       <header className="nav wrap">
         <span className="logo">yapcard</span>
-        <a className="nav-link" href="#download">Download</a>
+        <nav className="nav-links">
+          <a className="nav-plain" href="#just-us">Just Us</a>
+          <a className="nav-link" href="#download">Download</a>
+        </nav>
       </header>
 
       <main>
@@ -63,7 +72,7 @@ export function App() {
           <div className="hero-copy">
             <span className="pill">Your group chat, wrapped</span>
             <h1>Find out who your group chat really is.</h1>
-            <p className="lead">Import a WhatsApp or Telegram chat. Everyone gets a title, a roast and a card to post.</p>
+            <p className="lead">Import a WhatsApp or Telegram chat. Everyone gets a title, a roast and a card to post. Plus Just Us, for the two of you.</p>
             <StoreButtons />
             <p className="fine">Free on Android and iPhone. No account needed.</p>
           </div>
@@ -100,12 +109,39 @@ export function App() {
           </div>
         </section>
 
-        <section className="section wrap">
-          <div className="privacy">
-            <span className="privacy-icon" aria-hidden="true">🔒</span>
-            <div>
-              <h2>How we handle your chat</h2>
-              <p>Yapcard makes your recap on your phone. A copy of the chat file you import is saved on our server and deleted within 30 days. If you switch on AI roasts, only stats and a short sample are sent, with names, numbers and links removed first. <a href="/privacy">Read the privacy policy</a>.</p>
+        <section id="just-us" className="section wrap">
+          <div className="justus">
+            <div className="justus-copy">
+              <h2 className="justus-name">Just Us</h2>
+              <p className="justus-sub">For the two of you.</p>
+              <p className="justus-lead">Partners, best friends, siblings. Import a one-to-one chat and Yapcard tells you who really carries the conversation, with a card made for the two of you.</p>
+              <ul className="justus-list">
+                {US_GAMES.map((g) => (
+                  <li key={g.title}>
+                    <img src={g.img} alt="" width="64" height="64" loading="lazy" />
+                    <div>
+                      <h3>{g.title}</h3>
+                      <p>{g.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="justus-fine">Free inside Yapcard. Just Us chats are read on your phone and never uploaded.</p>
+            </div>
+            <div className="duo-wrap" aria-label="Example Just Us card: Aarav and Meera, Certified Lovebirds, 87% texting chemistry">
+              <div className="duo-card">
+                <div className="duo-names">Aarav &amp; Meera</div>
+                <img className="duo-mascot" src="/mascots/duo-lovebirds.png" alt="" width="180" height="180" />
+                <div className="duo-title">Certified Lovebirds</div>
+                <p className="duo-line">More hearts than words. Get a room. Or a separate phone.</p>
+                <div className="duo-score"><b>87%</b><span>texting chemistry</span></div>
+                <div className="duo-tiles">
+                  <div><b>4,775</b><span>messages</span></div>
+                  <div><b>292</b><span>days</span></div>
+                  <div><b>36</b><span>day streak</span></div>
+                </div>
+                <div className="duo-wm">Just Us <span>by yapcard</span></div>
+              </div>
             </div>
           </div>
         </section>
